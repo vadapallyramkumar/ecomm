@@ -43,7 +43,7 @@ jobs:
           # configure-pages reports the real Pages path: /<repo> for a project
           # site, or empty when the site is a user site or custom domain.
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_API_BASE_URL: https://babypleats-api.onrender.com/v1
+          NEXT_PUBLIC_API_BASE_URL: https://ecomm-api-pue0.onrender.com/v1
 
       # Include run_attempt so a re-run doesn't leave two artifacts named
       # "github-pages" (deploy-pages fails when it finds more than one).
