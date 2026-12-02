@@ -24,7 +24,8 @@ jobs:
       # Do NOT set static_site_generator: next — it only supports
       # next.config.js/cjs/mjs and would create a conflicting next.config.js
       # that drops NEXT_PUBLIC_BASE_PATH (breaking images/videos).
-      - uses: actions/configure-pages@v5
+      - id: pages
+        uses: actions/configure-pages@v5
 
       - uses: actions/setup-node@v4
         with:
@@ -39,8 +40,9 @@ jobs:
 
       - run: npm run build
         env:
-          # Must match the GitHub Pages project URL path (/<repo>).
-          NEXT_PUBLIC_BASE_PATH: /babypleats
+          # configure-pages reports the real Pages path: /<repo> for a project
+          # site, or empty when the site is a user site or custom domain.
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_API_BASE_URL: https://babypleats-api.onrender.com/v1
 
       # Include run_attempt so a re-run doesn't leave two artifacts named
